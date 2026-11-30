@@ -1,0 +1,326 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Neopian HQ — Daily Dashboard</title>
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23214b57'/%3E%3Cpath d='M16 5l2.6 8.4L27 16l-8.4 2.6L16 27l-2.6-8.4L5 16l8.4-2.6z' fill='%23f8d78c'/%3E%3C/svg%3E">
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <header class="header">
+      <div class="wrap headinner">
+        <div>
+          <div class="brand">
+            ✦ Neopian <span>HQ</span>
+          </div>
+          <div class="sub">
+            One cozy corner for all your Neopian errands.
+          </div>
+        </div>
+        <div class="clock">
+          <strong id="nstclock">--:--:--</strong><small id="nstdate">Neopian Standard Time</small>
+        </div>
+      </div>
+    </header>
+    <main class="wrap">
+      <div class="intro">
+        <div>
+          <h1>Good day, Neopian ☀</h1>
+          <div class="small">
+            Your progress stays in this browser. Nothing here logs in to Neopets.
+          </div>
+        </div>
+        <span class="pill grey" id="reset-pill">Resets at midnight NST</span>
+      </div>
+      <div class="dashboard-flow">
+        <section class="daily-full" aria-label="Daily checklist">
+          <article class="card">
+            <div class="ctop">
+              <h2><span id="daily-check-symbol">○</span> Daily checklist</h2>
+              <div class="daily-heading-actions">
+                <span class="pill" id="progress-text">0 of 0 done</span><button class="action plain" type="button" id="daily-toggle" aria-expanded="true" aria-controls="daily-body">Collapse ▴</button>
+              </div>
+            </div>
+            <div class="content" id="daily-body">
+              <div class="small">
+                Tick a task when you finish it. ↗ opens the daily in a new tab.
+              </div>
+              <div class="progress">
+                <div id="progressbar" style="width:0%">
+                </div>
+              </div>
+              <div class="tasks" id="tasks">
+              </div>
+              <div class="inputline">
+                <input id="custom-task" maxlength="55" placeholder="Add a custom daily…" aria-label="Custom daily name"><button class="action" id="add-task">+ Add</button>
+              </div>
+              <p class="note">
+                <label><input type="checkbox" id="shore-unlocked" style="accent-color:var(--a)"> I unlocked the Forgotten Shore (redeemed all 9 map pieces)</label>
+              </p>
+              <div class="actions">
+                <button class="action plain" id="clear-tasks">Clear today's checkmarks</button><a class="action plain" href="https://www.jellyneo.net/?go=dailies" target="_blank" rel="noopener noreferrer">More dailies ↗</a>
+              </div>
+            </div>
+          </article>
+        </section>
+        <section class="timed-grid" aria-label="Time-sensitive activities">
+          <article class="card">
+            <div class="ctop">
+              <h2>❄ Snowager</h2>
+              <span class="pill grey" id="snow-pill">Checking clock</span>
+            </div>
+            <div class="content">
+              <div class="snow" id="snow-box">
+                <div class="small">
+                  The Ice Caves
+                </div>
+                <h3 id="snow-title">Checking schedule…</h3>
+                <div class="count" id="snow-count">
+                  --:--:--
+                </div>
+                <div class="hint" id="snow-description">
+                  Sleeping windows: 6–7 AM, 2–3 PM, 10–11 PM NST
+                </div>
+              </div>
+              <div class="minirow">
+                <label style="font-size:13px"><input type="checkbox" id="snow-done" style="accent-color:var(--a)"> Visited this sleeping window</label><a href="https://www.neopets.com/winter/snowager.phtml" class="action" target="_blank" rel="noopener noreferrer">Visit ↗</a>
+              </div>
+              <div class="snow-schedule">
+                <div class="small">
+                  <b>Today’s Snowager windows (NST)</b>
+                </div>
+                <div class="snow-windows" id="snow-windows">
+                </div>
+              </div>
+              <p class="note">
+                Calculated from the published schedule, not a live reading of the Neopets page. The checkbox resets for each sleeping window.
+              </p>
+            </div>
+          </article>
+          <article class="card">
+            <div class="ctop">
+              <h2>🎁 Tarla's Treasures</h2>
+              <span class="pill grey" id="tarla-pill">Checking clock</span>
+            </div>
+            <div class="content">
+              <div class="snow" id="tarla-box">
+                <div class="small">
+                  Non-Toolbar Treasures · Neopian Standard Time
+                </div>
+                <h3 id="tarla-title">Checking appearance windows…</h3>
+                <div class="count" id="tarla-count">
+                  --:--:--
+                </div>
+                <div class="hint" id="tarla-description">
+                </div>
+              </div>
+              <div class="small" style="margin-top:14px">
+                <b>NeoBot's seven-day forecast</b> <span id="forecast-updated" style="color:var(--muted)"></span>
+              </div>
+              <div id="tarla-forecast" class="forecast-list">
+              </div>
+              <details style="margin:12px 0">
+                <summary style="cursor:pointer;font-size:13px;font-weight:650">Update forecast from Discord's <code>!tarla</code> command</summary>
+                <p class="note">
+                  Copy NeoBot's forecast message from r/Neopets and paste it below. Even the mashed-together Markdown version works. This does not connect to Discord or automatically verify the forecast.
+                </p>
+                <textarea id="tarla-import" rows="5" placeholder="Paste Tarla's Upcoming Visits (Next 7 Days)…" style="width:100%;resize:vertical"></textarea>
+                <div class="actions">
+                  <button class="action primary" id="tarla-parse">Import forecast</button><button class="action plain" id="tarla-clear">Clear forecast</button>
+                </div>
+                <div class="small" id="tarla-import-result" aria-live="polite">
+                </div>
+              </details>
+              <div class="field">
+                <label for="tarla-status">What does Tarla's page say today?</label>
+                <select id="tarla-status">
+                  <option value="unknown">Haven't checked yet</option>
+                  <option value="warehouse">At the prize warehouse — eligible today</option>
+                  <option value="chores">Busy with chores — no prizes today</option>
+                  <option value="won">I collected today's prize ✓</option>
+                </select>
+              </div>
+              <div class="actions">
+                <a class="action primary" href="https://www.neopets.com/freebies/tarlastoolbar.phtml" target="_blank" rel="noopener noreferrer">Visit Tarla ↗</a><a class="action plain" href="https://www.jellyneo.net/?go=tarlas_non_toolbar_treasures" target="_blank" rel="noopener noreferrer">Jellyneo guide ↗</a>
+              </div>
+              <div class="note">
+                She can appear for <b>15 minutes once per time block</b> on eligible days. Her exact arrival is random. The first <b>3 minutes</b> give the main prize; the next 12 give a random drop prize. This is a schedule tracker, <b>not a live availability checker</b>.
+              </div>
+              <div class="small">
+                <b>Possible appearance blocks (NST):</b>
+                <div id="tarla-windows" class="tarla-windows">
+                </div>
+              </div>
+            </div>
+          </article>
+        </section>
+        <section class="food-full" aria-label="Food Club">
+          <article class="card">
+            <div class="ctop">
+              <h2>🍀 Food Club</h2>
+              <div class="fc-round">
+                <small>CURRENT ROUND</small><strong id="fc-round-number">#—</strong><small id="fc-round-status" role="status">Checking live source…</small>
+              </div>
+            </div>
+            <div class="content">
+              <div class="fc-links">
+                <a class="action primary" href="https://www.neopets.com/pirates/foodclub.phtml" target="_blank" rel="noopener noreferrer">Food Club home ↗</a><a class="action plain" id="fc-source-1" target="_blank" rel="noopener noreferrer">Source #1 ↗</a><a class="action plain" id="fc-source-2" target="_blank" rel="noopener noreferrer">Source #2 ↗</a>
+              </div>
+              <details class="fc-settings">
+                <summary>⚙ Edit betting sources</summary>
+                <p class="note">
+                  Choose any HTTPS source: a Neopets petpage, Reddit profile or thread, Discord channel link, etc.
+                </p>
+                <div class="fc-settings-grid">
+                  <div>
+                    <div class="field">
+                      <label for="fc-source-1-name">Source #1 label</label><input id="fc-source-1-name" maxlength="32" placeholder="nsheng">
+                    </div>
+                    <div class="field" style="margin-top:8px">
+                      <label for="fc-source-1-url">Source #1 URL</label><input id="fc-source-1-url" type="url" placeholder="https://...">
+                    </div>
+                  </div>
+                  <div>
+                    <div class="field">
+                      <label for="fc-source-2-name">Source #2 label</label><input id="fc-source-2-name" maxlength="32" placeholder="Reddit Food Club">
+                    </div>
+                    <div class="field" style="margin-top:8px">
+                      <label for="fc-source-2-url">Source #2 URL</label><input id="fc-source-2-url" type="url" placeholder="https://...">
+                    </div>
+                  </div>
+                </div>
+                <div class="actions">
+                  <button class="action primary" id="fc-save-sources" type="button">Save sources</button><button class="action plain" id="fc-refresh-round" type="button">↻ Refresh round</button>
+                </div>
+              </details>
+              <hr class="divider">
+              <div class="fc-link-input">
+                <div class="field">
+                  <label for="fc-url">Paste Neofood.club betting link</label><input id="fc-url" type="url" placeholder="https://neofood.club/#round=...&b=...">
+                </div>
+                <button class="action primary" id="open-fc" type="button">Open in Neofood.club ↗</button>
+              </div>
+              <p class="note">
+                Use a full share link containing the bet selections, not just a round number. This link is saved in your browser.
+              </p>
+              <p class="note fc-warning" id="fc-round-warning" role="status" hidden>
+              </p>
+              <div class="minirow" style="margin-top:15px">
+                <label style="font-size:13px"><input type="checkbox" id="fc-done" style="accent-color:var(--a)"> Bets placed</label><label style="font-size:13px"><input type="checkbox" id="fc-collected" style="accent-color:var(--a)"> Winnings collected</label>
+              </div>
+              <p class="hint" id="fc-check-note">
+                Checkmarks are stored by Food Club round when a round number is available.
+              </p>
+            </div>
+          </article>
+        </section>
+        <section class="stock-full bottom-sections" aria-label="NeoStocks">
+          <article class="card">
+            <div class="ctop">
+              <h2>📈 NeoStocks</h2>
+              <span class="pill grey" id="stock-live-pill">Connecting…</span>
+            </div>
+            <div class="content">
+              <div class="stats">
+                <div class="stat">
+                  <b id="stock-day">Not yet</b><small>Today's purchase</small>
+                </div>
+                <div class="stat">
+                  <b id="stock-shares">0</b><small>Shares tracked</small>
+                </div>
+                <div class="stat">
+                  <b id="stock-cost">0 NP</b><small>Cost basis</small>
+                </div>
+              </div>
+              <div class="actions">
+                <a href="https://www.neopets.com/stockmarket.phtml?type=list&bargain=true" target="_blank" rel="noopener noreferrer" class="action primary">Bargain stocks ↗</a><a href="https://www.neopets.com/stockmarket.phtml?type=portfolio" target="_blank" rel="noopener noreferrer" class="action plain">Portfolio ↗</a>
+              </div>
+              <div class="note">
+                A common strategy is buying up to 1,000 shares/day at 15 NP/share. Stock prices can refresh automatically through NeoStocks; your purchases remain manual.
+              </div>
+              <label style="font-size:13px"><input type="checkbox" id="stock-done" style="accent-color:var(--a)"> Bought my stocks today</label>
+              <hr class="divider">
+              <details class="stock-tracker">
+                <summary>Manage your stock holdings <span class="muted">(add purchases, edit sell targets)</span></summary>
+                <div class="formgrid">
+                  <div class="field">
+                    <label for="ticker">Ticker</label><input id="ticker" maxlength="6" placeholder="e.g. AAVL">
+                  </div>
+                  <div class="field">
+                    <label for="shares">Shares</label><input type="number" id="shares" min="1" step="1" placeholder="1000">
+                  </div>
+                  <div class="field">
+                    <label for="buyprice">Buy NP/share</label><input type="number" id="buyprice" min="1" step="1" placeholder="15">
+                  </div>
+                </div>
+                <div class="actions">
+                  <button class="action" id="add-holding">+ Add purchase</button>
+                </div>
+                <div id="holdings-box">
+                </div>
+              </details>
+              <hr class="divider">
+              <div class="minirow">
+                <b style="font-size:14px">Stock watchlist</b><span class="pill grey" id="quote-status">No prices yet</span>
+              </div>
+              <p class="note">
+                Stocks you own get a green highlight automatically. Quotes refresh from NeoStocks when available; manual prices are a fallback. Check the source timestamp before relying on a price.
+              </p>
+              <div class="stock-legend">
+                <span>🟩 Owned</span><span>🟨 Within your buy range</span><span>🎯 At sell target</span>
+              </div>
+              <div class="actions">
+                <button class="action primary" id="stock-refresh">↻ Refresh live prices</button><a class="action plain" href="https://neostocks.info/" target="_blank" rel="noopener noreferrer">Check NeoStocks ↗</a>
+              </div>
+              <details class="manual-quotes">
+                <summary>Manual prices <span class="muted">(used until the next successful live refresh)</span></summary>
+                <div class="field" style="margin-top:12px">
+                  <label for="quote-input">Add or update prices — one ticker and price per line</label>
+                  <textarea id="quote-input" class="quote-paste" placeholder="AAVL 15&#10;BOTT 32&#10;CHIA,60"></textarea>
+                </div>
+                <div class="actions">
+                  <button class="action primary" id="quote-import">Save prices</button><button class="action plain" id="quote-clear">Clear saved prices</button>
+                </div>
+                <p class="hint" id="quote-message">
+                </p>
+              </details>
+              <div class="buy-control">
+                <label for="stock-buy-min">Buy range</label><input type="number" id="stock-buy-min" min="1" step="1" value="15" aria-label="Minimum buy price" aria-describedby="stock-buy-note"><span class="small">to</span><input type="number" id="stock-buy-max" min="1" step="1" value="15" aria-label="Maximum preferred buy price" aria-describedby="stock-buy-note"><span class="small">NP/share</span>
+              </div>
+              <p class="hint" id="stock-buy-note">
+                Prices inside this range are marked as buy opportunities.
+              </p>
+              <div class="stock-filter">
+                <button class="action plain" data-stock-filter="all" aria-pressed="true">All</button><button class="action plain" data-stock-filter="owned" aria-pressed="false">Owned only</button><button class="action plain" data-stock-filter="buy" aria-pressed="false">Buy range</button><button class="action plain" data-stock-filter="sell" aria-pressed="false">At sell target</button>
+              </div>
+              <div id="stock-list" class="stock-list">
+              </div>
+            </div>
+          </article>
+        </section>
+        <section class="settings-full" aria-label="Dashboard settings">
+          <article class="card">
+            <div class="ctop">
+              <h2>⚙ Your dashboard</h2>
+            </div>
+            <div class="content">
+              <p class="note" style="margin-top:0">
+                Everything is saved on this device using local browser storage. The webpage doesn't collect credentials or transmit your saved data.
+              </p>
+              <div class="actions">
+                <button class="action plain" id="export-data">Export backup ↓</button><button class="action plain" id="import-data">Import backup ↑</button><input class="hidden" type="file" accept="application/json,.json" id="backupfile"><button class="action warn" id="reset-data">Reset dashboard</button>
+              </div>
+            </div>
+          </article>
+        </section>
+      </div>
+      <footer class="foot">
+        Not affiliated with Neopets or Jellyneo. Links open external pages, but this dashboard never submits gameplay actions. Saved data belongs to this browser and this site address; use Export backup to move it elsewhere.
+      </footer>
+    </main>
+    <div id="toast" class="toast" role="status">
+    </div>
+    <script type="module" src="js/main.js"></script>
+  </body>
+</html>
